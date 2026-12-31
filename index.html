@@ -1,155 +1,1025 @@
-<html>
-  <head>
-<title>Ashwini Gawali | Personal Portfolio</title>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="Ashwini Gawali - Technical Assistant, Artificial Intelligence and Data Science. Academic and professional portfolio.">
+
+<title>Ashwini Gawali | Academic Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* CSS code is written here */
+:root {
+  --bg:#080d1c;
+  --surface:#111a30;
+  --surface2:#17223b;
+  --text:#f5f7ff;
+  --muted:#a8b2ca;
+  --purple:#a78bfa;
+  --blue:#60a5fa;
+  --border:rgba(255,255,255,.10);
+}
 
-/* Professional Profile Photo */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+#progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  z-index:1000;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+}
+
+header {
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+  background:rgba(8,13,28,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+}
+
+.logo span {
+  color:var(--purple);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:12px;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:var(--purple);
+}
+
+.menu-btn {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:100vh;
+  padding:130px 0 75px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.orb {
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.22;
+  pointer-events:none;
+  animation:float 9s ease-in-out infinite alternate;
+}
+
+.orb.one {
+  background:#8045ed;
+  right:5%;
+  top:15%;
+}
+
+.orb.two {
+  background:#2563eb;
+  left:5%;
+  bottom:0;
+  animation-delay:2s;
+}
 
 .hero-layout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:60px;
+  position:relative;
+  z-index:2;
 }
 
 .hero-content {
-  flex: 1;
-  max-width: 650px;
+  flex:1;
+}
+
+.tag {
+  display:inline-block;
+  padding:8px 15px;
+  border:1px solid rgba(167,139,250,.4);
+  background:rgba(167,139,250,.08);
+  color:#c4b5fd;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-size:clamp(40px,6vw,70px);
+  line-height:1.15;
+  letter-spacing:-2.5px;
+  margin-bottom:20px;
+}
+
+.gradient {
+  background:linear-gradient(110deg,#c4b5fd,#60a5fa,#d8b4fe);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-description {
+  max-width:610px;
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:28px;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn-primary {
+  background:linear-gradient(120deg,#8b5cf6,#3b82f6);
+  color:white;
+}
+
+.btn-outline {
+  border:1px solid var(--border);
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #6366f144;
 }
 
 .profile-wrapper {
-  width: 320px;
-  height: 320px;
-  flex-shrink: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  animation: profileFloat 4s ease-in-out infinite;
+  width:290px;
+  height:290px;
+  flex-shrink:0;
+  position:relative;
+  border-radius:50%;
+  animation:profileFloat 5s ease-in-out infinite;
 }
 
 .profile-wrapper::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg, #a78bfa, #60a5fa, #c084fc
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border-radius:50%;
+  background:conic-gradient(
+    #a78bfa,#60a5fa,#d8b4fe,#a78bfa
   );
-  animation: rotateBorder 5s linear infinite;
+  animation:rotate 5s linear infinite;
 }
 
 .profile-wrapper::after {
-  content: "";
-  position: absolute;
-  inset: -18px;
-  border: 1px solid rgba(167,139,250,.35);
-  border-radius: 50%;
-  animation: pulseRing 3s ease-in-out infinite;
+  content:"";
+  position:absolute;
+  inset:-19px;
+  border-radius:50%;
+  border:1px solid rgba(167,139,250,.4);
+  animation:pulse 3s infinite;
 }
 
 .profile-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 6px solid #101529;
-  position: relative;
-  z-index: 2;
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #10172b;
+  background:#17223b;
+}
+
+.photo-placeholder {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  border-radius:50%;
+  background:#17223b;
+  color:var(--muted);
+  font-size:13px;
+  border:6px solid #10172b;
+  pointer-events:none;
+}
+
+section {
+  padding:95px 0;
+  scroll-margin-top:75px;
+}
+
+.section-heading {
+  margin-bottom:40px;
+}
+
+.section-heading small {
+  color:var(--purple);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.section-heading h2 {
+  font-size:clamp(30px,4vw,42px);
+  margin-top:7px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin-top:8px;
+  font-size:14px;
+}
+
+.about-text {
+  color:var(--muted);
+  max-width:900px;
+  font-size:15px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.card {
+  background:linear-gradient(145deg,#141e35,#0e1528);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:26px;
+  transition:.35s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:#9279e8;
+  box-shadow:0 16px 35px #0005;
+}
+
+.card h3 {
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.card-icon {
+  font-size:27px;
+  margin-bottom:14px;
+}
+
+.timeline {
+  border-left:2px solid #7863c5;
+  padding-left:27px;
+}
+
+.timeline-item {
+  position:relative;
+  margin-bottom:32px;
+}
+
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-35px;
+  top:8px;
+  height:13px;
+  width:13px;
+  border-radius:50%;
+  background:var(--purple);
+  box-shadow:0 0 15px var(--purple);
+}
+
+.timeline-item h3 {
+  font-size:17px;
+}
+
+.timeline-item p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.skill {
+  background:#151e35;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px 17px;
+  font-size:13px;
+  transition:.3s;
+}
+
+.skill:hover {
+  background:#322657;
+  transform:translateY(-4px);
+}
+
+.number {
+  color:var(--purple);
+  font-size:12px;
+  margin-bottom:12px;
+  font-weight:700;
+}
+
+.achievement {
+  border-left:3px solid var(--purple);
+}
+
+.contact-card {
+  max-width:650px;
+  text-align:center;
+  margin:auto;
+}
+
+.contact-card p {
+  margin:15px 0 25px;
+}
+
+.contact-card h3 {
+  font-size:23px;
+}
+
+.contact-details {
+  margin-top:20px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.contact-details a:hover {
+  color:var(--purple);
+}
+
+footer {
+  text-align:center;
+  padding:28px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes float {
+  to { transform:translate(-35px,30px); }
 }
 
 @keyframes profileFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  50% { transform:translateY(-14px); }
 }
 
-@keyframes rotateBorder {
-  to { transform: rotate(360deg); }
+@keyframes rotate {
+  to { transform:rotate(360deg); }
 }
 
-@keyframes pulseRing {
-  0%,100% { transform: scale(1); opacity:.4; }
-  50% { transform: scale(1.07); opacity:1; }
+@keyframes pulse {
+  50% { transform:scale(1.08); opacity:.4; }
 }
 
-@media(max-width:760px) {
-  .hero-layout {
-    flex-direction: column-reverse;
-    text-align: center;
+@media(max-width:850px) {
+  .nav-links {
+    gap:12px;
   }
 
-  .hero-content {
-    max-width: 100%;
+  .hero-layout {
+    gap:30px;
   }
 
   .profile-wrapper {
-    width: 220px;
-    height: 220px;
+    width:230px;
+    height:230px;
+  }
+}
+
+@media(max-width:700px) {
+  .menu-btn {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:#10182c;
+    padding:22px;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .hero-layout {
+    flex-direction:column-reverse;
+    text-align:center;
+  }
+
+  .hero-description {
+    margin-left:auto;
+    margin-right:auto;
   }
 
   .buttons {
-    justify-content: center;
+    justify-content:center;
+  }
+
+  .profile-wrapper {
+    width:210px;
+    height:210px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero h1 {
+    letter-spacing:-1px;
   }
 }
-  
-</style>
 
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
 </head>
-  <body>      
+
+<body>
+
+<div id="progress"></div>
+
+<header>
+<nav class="container">
+
+  <a href="#home" class="logo">
+    Ashwini<span>.</span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn"
+    aria-label="Open navigation menu">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#teaching">Academic Profile</a>
+    <a href="#skills">Skills</a>
+    <a href="#activities">Activities</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
 <section class="hero" id="home">
 
-  <div class="orb one"></div>
-  <div class="orb two"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
 
-  <div class="container hero-layout">
+<div class="container hero-layout">
 
-    <div class="hero-content reveal">
+  <div class="hero-content reveal">
 
-      <span class="tag">
-        ✦ WELCOME TO MY PORTFOLIO
-      </span>
+    <span class="tag">
+      ✦ ACADEMIC & PROFESSIONAL PORTFOLIO
+    </span>
 
-      <h1>
-        Hello, I'm<br>
-        <span class="gradient">Ashwini Gawali</span>
-      </h1>
+    <h1>
+      Hello, I'm<br>
+      <span class="gradient">Ashwini Gawali</span>
+    </h1>
 
-      <p>
-        Welcome to my professional portfolio.
-        I am passionate about technology,
-        learning, professional growth and
-        exploring new opportunities.
-      </p>
+    <h3 style="color:#c4b5fd;font-size:18px;margin-bottom:15px">
+      Technical Assistant
+    </h3>
 
-      <div class="buttons">
-        <a href="#about" class="btn btn-primary">
-          Explore My Portfolio ↗
-        </a>
+    <p class="hero-description">
+      Department of Artificial Intelligence & Data Science.
+      Passionate about technology, academic development,
+      laboratory coordination and supporting students
+      in their technical learning journey.
+    </p>
 
-        <a href="#contact" class="btn btn-outline">
-          Get In Touch
-        </a>
-      </div>
+    <div class="buttons">
+      <a href="#about" class="btn btn-primary">
+        Explore My Profile ↗
+      </a>
 
-    </div>
-
-    <div class="profile-wrapper reveal">
-
-      <img
-        src="profile.jpg"
-        alt="Ashwini Gawali - Profile Photo"
-        class="profile-photo"
-      >
-
+      <a href="#contact" class="btn btn-outline">
+        Contact Me
+      </a>
     </div>
 
   </div>
+
+  <div class="profile-wrapper reveal">
+
+    <img
+      src="profile.jpg"
+      alt="Ashwini Gawali professional photograph"
+      class="profile-photo"
+      onerror="this.style.display='none'"
+    >
+
+    <div class="photo-placeholder">
+      Upload your profile.jpg<br>
+      to display your photo
+    </div>
+
+  </div>
+
+</div>
 </section>
 
-   
-  </body>
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>01 / INTRODUCTION</small>
+    <h2>About <span class="gradient">Me</span></h2>
+  </div>
+
+  <p class="about-text">
+    I am Ashwini Gawali, working as a Technical Assistant
+    in the Department of Artificial Intelligence & Data Science.
+    I am interested in academic activities, technical support,
+    computer applications, laboratory management and
+    technology-enabled learning.
+
+    <br><br>
+
+    I believe in continuous learning, teamwork and creating
+    a supportive academic environment. I enjoy exploring
+    new technologies and contributing to the smooth
+    functioning of academic and technical activities.
+  </p>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>02 / QUALIFICATIONS</small>
+    <h2>Educational <span class="gradient">Background</span></h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>Bachelor of Computer Applications (BCA)</h3>
+      <p>Graduation Year: 2020</p>
+      <p>Institution: Add your college/university name</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Higher Secondary Education</h3>
+      <p>Institution: Add your college name</p>
+      <p>Year: Add passing year</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Secondary Education</h3>
+      <p>Institution: Add your school name</p>
+      <p>Year: Add passing year</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ACADEMIC PROFILE -->
+
+<section id="teaching">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>03 / PROFESSIONAL PROFILE</small>
+    <h2>Academic <span class="gradient">Profile</span></h2>
+    <p>My areas of academic and technical involvement.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Technical Assistance</h3>
+      <p>
+        Providing technical support for academic
+        activities, computer systems and departmental
+        technical requirements.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h3>Laboratory Coordination</h3>
+      <p>
+        Supporting laboratory arrangements, computer
+        facilities, practical sessions and technical
+        resource management.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>Student Academic Support</h3>
+      <p>
+        Assisting students with practical resources,
+        laboratory facilities and academic technical
+        requirements.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Academic Documentation</h3>
+      <p>
+        Supporting preparation and organization of
+        academic records, reports, spreadsheets
+        and departmental documentation.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>04 / EXPERTISE</small>
+    <h2>Technical & Professional <span class="gradient">Skills</span></h2>
+  </div>
+
+  <div class="skills">
+
+    <span class="skill">MS Excel</span>
+    <span class="skill">MS Word</span>
+    <span class="skill">PowerPoint</span>
+    <span class="skill">Computer Applications</span>
+    <span class="skill">Data Management</span>
+    <span class="skill">Documentation</span>
+    <span class="skill">HTML & CSS</span>
+    <span class="skill">Python</span>
+    <span class="skill">Artificial Intelligence</span>
+    <span class="skill">Data Science</span>
+    <span class="skill">Technical Support</span>
+    <span class="skill">Laboratory Management</span>
+    <span class="skill">Communication</span>
+    <span class="skill">Teamwork</span>
+    <span class="skill">Problem Solving</span>
+
+  </div>
+</div>
+</section>
+
+<!-- ACTIVITIES -->
+
+<section id="activities">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>05 / ACADEMIC INVOLVEMENT</small>
+    <h2>Workshops & Academic <span class="gradient">Activities</span></h2>
+    <p>Professional development and academic participation.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card achievement">
+      <h3>Faculty Development Programs</h3>
+      <p>
+        Add details of FDPs attended, including ATAL
+        FDPs and other professional development programs.
+      </p>
+    </div>
+
+    <div class="card achievement">
+      <h3>Technical Workshops</h3>
+      <p>
+        Add workshops related to AI, Data Science,
+        programming and emerging technologies.
+      </p>
+    </div>
+
+    <div class="card achievement">
+      <h3>Seminars & Conferences</h3>
+      <p>
+        Add your academic seminars, conferences
+        and technical event participation.
+      </p>
+    </div>
+
+    <div class="card achievement">
+      <h3>Departmental Activities</h3>
+      <p>
+        Add departmental events, practical activities,
+        technical coordination and academic support work.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>06 / DIGITAL WORK</small>
+    <h2>Projects & <span class="gradient">Work</span></h2>
+    <p>My digital projects and academic contributions.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="number">PROJECT 01</div>
+      <h3>Personal Academic Portfolio</h3>
+      <p>
+        A responsive professional portfolio website
+        developed using HTML, CSS and JavaScript.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">PROJECT 02</div>
+      <h3>Academic Documentation</h3>
+      <p>
+        Add examples of your spreadsheet work,
+        academic reports and documentation projects.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">PROJECT 03</div>
+      <h3>Technical Projects</h3>
+      <p>
+        Showcase your own technical projects,
+        practical work and digital solutions.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">PROJECT 04</div>
+      <h3>Student Project Support</h3>
+      <p>
+        Add examples of academic technical activities
+        and student projects you have supported.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>07 / CONTINUOUS LEARNING</small>
+    <h2>Research & <span class="gradient">Interests</span></h2>
+  </div>
+
+  <div class="card">
+    <p>
+      My areas of interest include Artificial Intelligence,
+      Machine Learning, Data Science, emerging technologies,
+      digital learning tools and computer applications.
+      I am interested in continuously learning about
+      developments in these areas.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container reveal">
+
+  <div class="section-heading" style="text-align:center">
+    <small>08 / GET IN TOUCH</small>
+    <h2>Let's <span class="gradient">Connect</span></h2>
+  </div>
+
+  <div class="card contact-card">
+
+    <h3>Thank You for Visiting!</h3>
+
+    <p>
+      I welcome professional connections, academic
+      discussions and opportunities for learning
+      and collaboration.
+    </p>
+
+    <a href="mailto:your-email@example.com"
+       class="btn btn-primary">
+       Send an Email ↗
+    </a>
+
+    <div class="contact-details">
+      <p>Email: your-email@example.com</p>
+      <p>LinkedIn: Add your LinkedIn profile URL</p>
+      <p>GitHub: Add your GitHub profile URL</p>
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Ashwini Gawali
+  <br>
+  Academic & Professional Portfolio
+  <br>
+  Designed with passion.
+</footer>
+
+<script>
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.setAttribute(
+    "aria-expanded",
+    navLinks.classList.contains("open")
+  );
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+  });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// Scroll progress
+window.addEventListener("scroll", () => {
+  const total =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const progress = total > 0
+    ? (window.scrollY / total) * 100
+    : 0;
+
+  document.getElementById("progress").style.width =
+    progress + "%";
+});
+
+// Current year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
 </html>
