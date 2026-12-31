@@ -541,6 +541,244 @@ footer {
     transform:none;
   }
 }
+  
+/* =================================
+   ASHWINI GAWALI - LIGHT THEME
+================================= */
+
+:root {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface2: #f0f2f5;
+  --text: #092d59;
+  --muted: #555f6c;
+  --purple: #3210b9;
+  --blue: #092d59;
+  --border: #e5e5e5;
+}
+
+/* Main background */
+
+body {
+  background: #f7f7f7;
+  color: #092d59;
+}
+
+/* Navigation */
+
+header {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+  color: #102d43;
+}
+
+.logo span {
+  color: #f47b13;
+}
+
+.nav-links a {
+  color: #263746;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #3210b9;
+}
+
+/* Hero section */
+
+.hero {
+  background: #f7f7f7;
+}
+
+.hero h1 {
+  color: #092d59;
+}
+
+.gradient {
+  background: linear-gradient(
+    90deg,
+    #f47b13,
+    #ff8c00
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  color: #424c58;
+}
+
+.tag {
+  background: #fff1df;
+  color: #b85b00;
+  border-color: #ffd4a5;
+}
+
+/* Hero buttons */
+
+.btn-primary {
+  background: #3210b9;
+  color: white;
+  border-radius: 30px;
+}
+
+.btn-primary:hover {
+  background: #f47b13;
+  color: white;
+}
+
+.btn-outline {
+  border: 2px solid #3210b9;
+  color: #3210b9;
+}
+
+.btn-outline:hover {
+  background: #3210b9;
+  color: white;
+}
+
+/* Background decorative effects */
+
+.orb.one {
+  background: #ffd000;
+  opacity: .13;
+}
+
+.orb.two {
+  background: #3210b9;
+  opacity: .09;
+}
+
+/* Profile photo */
+
+.profile-wrapper::before {
+  background: linear-gradient(
+    135deg,
+    #ffd000,
+    #f47b13,
+    #ffd000
+  );
+}
+
+.profile-wrapper::after {
+  border-color: #f4c400;
+}
+
+.profile-photo {
+  border: 7px solid #ffd000;
+  background: #ffd000;
+}
+
+/* Section backgrounds */
+
+section {
+  background: #f7f7f7;
+}
+
+.section-heading h2 {
+  color: #092d59;
+}
+
+.section-heading p,
+.about-text {
+  color: #555f6c;
+}
+
+/* Cards */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 5px 20px rgba(0,0,0,.035);
+}
+
+.card:hover {
+  border-color: #3210b9;
+  box-shadow: 0 12px 28px rgba(50,16,185,.10);
+}
+
+.card h3 {
+  color: #092d59;
+}
+
+.card p {
+  color: #555f6c;
+}
+
+/* Timeline */
+
+.timeline {
+  border-left-color: #3210b9;
+}
+
+.timeline-item::before {
+  background: #f47b13;
+  box-shadow: 0 0 12px #f47b13;
+}
+
+.timeline-item h3 {
+  color: #092d59;
+}
+
+/* Skills */
+
+.skill {
+  background: #ffffff;
+  color: #092d59;
+  border: 1px solid #dedede;
+}
+
+.skill:hover {
+  background: #3210b9;
+  color: white;
+}
+
+/* Projects and achievements */
+
+.number {
+  color: #f47b13;
+}
+
+.achievement {
+  border-left: 4px solid #f47b13;
+}
+
+/* Contact */
+
+.contact-card {
+  background: #ffffff;
+}
+
+.contact-details {
+  color: #555f6c;
+}
+
+/* Footer */
+
+footer {
+  background: #092d59;
+  color: #ffffff;
+  border-top: none;
+}
+
+/* Mobile menu */
+
+@media(max-width:700px) {
+  .nav-links {
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .nav-links a {
+    color: #092d59;
+  }
+}
+
 </style>
 </head>
 
